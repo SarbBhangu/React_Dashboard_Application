@@ -81,6 +81,17 @@ const TaskForm = (props: TaskFormProps) => {
       </select>
     </div>
 
+    <div>
+      <label htmlFor="date">Workout Date</label>
+      <input
+        type="date"
+        id="date"
+        name="date"
+        value={formData.date}
+        onChange={handleChange}
+      />
+    </div>
+    
   </section>
 
   );
