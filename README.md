@@ -1,73 +1,106 @@
-# React + TypeScript + Vite
+## Workout Dashboard
+This project is a Workout Management Dashboard built for the Per Scholas SBA (Skills-Based Assessment).
+It demonstrates your understanding of:
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+- React components
 
-Currently, two official plugins are available:
+- Props & state
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Lifting state up
 
-## React Compiler
+- Controlled forms
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Filtering data
 
-## Expanding the ESLint configuration
+- Utility functions
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- TypeScript typing
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- Local storage persistence
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- Component composition
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+The app allows users to add workouts, filter them, mark them as completed, and delete them
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Project File Structure
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+task-dashboard/
+    ├── src/
+    │   ├── components/
+    │   │   ├── TaskList/
+    │   │   │   ├── TaskList.tsx
+    │   │   │   └── TaskItem.tsx
+    │   │   ├── TaskForm/
+    │   │   │   └── TaskForm.tsx
+    │   │   ├── TaskFilter/
+    │   │   │   └── TaskFilter.tsx
+    │   │   └── Dashboard/
+    │   │       └── Dashboard.tsx
+    │   ├── types/
+    │   │   └── index.ts
+    │   ├── utils/
+    │   │   └── taskUtils.ts
+    │   ├── App.tsx
+    ├── main.tsx
+    └── package.json
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## Props and Usage
+
+### TaskForm Component
+Props:
+
+export interface TaskFormProps {
+  onSubmit: (data: TaskFormData) => void;
+}
+
+
+Usage:
+
+<TaskForm onSubmit={handleAddTask} />
+
+### TaskFilter Component
+Props:
+
+export interface TaskFilterProps {
+  filters: FilterOptions;
+  onFilterChange: (filters: FilterOptions) => void;
+}
+
+
+Usage:
+
+<TaskFilter filters={filters} onFilterChange={handleFilterChange} />
+
+
+### TaskList Component
+Props:
+
+export interface TaskListProps {
+  tasks: Task[];
+  onCompleteTask: (taskId: string) => void;
+  onDeleteTask: (taskId: string) => void;
+}
+
+
+Usage:
+
+<TaskList
+  tasks={filteredTasks}
+  onCompleteTask={handleCompleteTask}
+  onDeleteTask={handleDeleteTask}
+/>
+
+### TaskItem Component
+Props:
+export interface TaskItemProps {
+  task: Task;
+  onComplete?: () => void;
+  onDelete?: () => void;
+}
+
+## How to Run
+- npm install
+- npm run dev
+
+# Reflection
+In this project, I used React by creating small components and managing state both globally in the Dashboard and locally inside the form and filters. TypeScript helped me keep my data organized and avoid errors. My biggest challenge was learning how to pass data and functions between components, but lifting the main state to the Dashboard made everything easier to understand. I also chose to keep prop types inside each component file so the code stayed cleaner and easier to follow.
