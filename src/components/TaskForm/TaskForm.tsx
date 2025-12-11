@@ -1,5 +1,6 @@
+import React, { useState } from "react";
 import type { TaskFormData } from "../../types";
-import { useState } from "react";
+
 
 export interface TaskFormProps {
   onSubmit: (data: TaskFormData) => void;
@@ -25,11 +26,31 @@ const TaskForm = (props: TaskFormProps) => {
     });
   };
 
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault(); 
+
+    if (!formData.title.trim()) {
+      alert("Please enter a workout title before saving.");
+      return;
+    }
+
+    props.onSubmit(formData);
+
+    setFormData({
+      title: "",
+      description: "",
+      status: "planned",
+      intensity: "medium",
+      date: "",
+    });
+  };
+
  return (
   <section>
     <h2>Add / Edit Workout</h2>
     <p>Create a new workout or update an existing one.</p>
 
+  <form onSubmit={handleSubmit}>
     <div>
       <label htmlFor="title">Workout Title</label>
       <input
@@ -91,7 +112,11 @@ const TaskForm = (props: TaskFormProps) => {
         onChange={handleChange}
       />
     </div>
-    
+
+    <button type="submit">Save Workout</button>
+
+  </form>
+
   </section>
 
   );
