@@ -34,15 +34,20 @@ const Dashboard = () => {
 
   return (
    <main>
-    <section>
-      <h2>Workout Dashboard</h2>
-      <p>Plan and track your training sessions.</p>
-    </section>
+      <section>
+        <h2>Workout Dashboard</h2>
+        <p>Plan and track your training sessions.</p>
+      </section>
 
-    <TaskForm onSubmit={handleAddTask} />
-    <TaskFilter />
-    <TaskList tasks={tasks} onCompleteTask={handleCompleteTask} onDeleteTask={handleDeleteTask}/>
-  </main>
+      <TaskForm onSubmit={handleAddTask} />
+      <TaskFilter />
+
+      <TaskList
+        tasks={tasks}
+        onCompleteTask={handleCompleteTask}
+        onDeleteTask={handleDeleteTask}
+      />
+    </main>
   );
 };
 
