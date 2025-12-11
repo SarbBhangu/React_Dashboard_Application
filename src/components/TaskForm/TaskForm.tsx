@@ -67,6 +67,20 @@ const TaskForm = (props: TaskFormProps) => {
       </select>
       </div>
 
+    <div>
+      <label htmlFor="intensity">Intensity</label>
+      <select
+        id="intensity"
+        name="intensity"
+        value={formData.intensity}
+        onChange={handleChange}
+      >
+        <option value="low">Low (easy / recovery)</option>
+        <option value="medium">Medium (normal training)</option>
+        <option value="high">High (hard session)</option>
+      </select>
+    </div>
+
   </section>
 
   );
