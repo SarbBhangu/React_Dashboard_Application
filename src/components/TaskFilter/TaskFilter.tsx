@@ -1,4 +1,4 @@
-import type { FilterOptions } from "../../types";
+import type { FilterOptions, TaskStatus, WorkoutIntensity } from "../../types";
 
 export interface TaskFilterProps {
   filters: FilterOptions;
@@ -6,6 +6,43 @@ export interface TaskFilterProps {
 }
 
 const TaskFilter = (props: TaskFilterProps) => {
+  const handleChange = (
+    e: React.ChangeEvent<HTMLSelectElement | HTMLInputElement>
+  ) => {
+    const name = e.target.name;   // "status", "intensity", or "search"
+    const value = e.target.value;
+
+    const newFilters: FilterOptions = {
+      ...props.filters,
+    };
+
+    if (name === "status") {
+      if (value === "") {
+        newFilters.status = undefined;
+      } else {
+        newFilters.status = value as TaskStatus;
+      }
+    }
+
+    if (name === "intensity") {
+      if (value === "") {
+        newFilters.intensity = undefined;
+      } else {
+        newFilters.intensity = value as WorkoutIntensity;
+      }
+    }
+
+    if (name === "search") {
+      if (value === "") {
+        newFilters.search = undefined;
+      } else {
+        newFilters.search = value;
+      }
+    }
+
+    props.onFilterChange(newFilters);
+  };
+
   return (
     <section>
       <h2>Filter & Search Workouts</h2>
@@ -14,7 +51,12 @@ const TaskFilter = (props: TaskFilterProps) => {
       <form>
         <div>
           <label htmlFor="statusFilter">Status</label>
-          <select id="statusFilter" name="status">
+          <select
+            id="statusFilter"
+            name="status"
+            value={props.filters.status ?? ""}
+            onChange={handleChange}
+          >
             <option value="">All</option>
             <option value="planned">Planned</option>
             <option value="in_progress">In Progress</option>
@@ -24,7 +66,12 @@ const TaskFilter = (props: TaskFilterProps) => {
 
         <div>
           <label htmlFor="intensityFilter">Intensity</label>
-          <select id="intensityFilter" name="intensity">
+          <select
+            id="intensityFilter"
+            name="intensity"
+            value={props.filters.intensity ?? ""}
+            onChange={handleChange}
+          >
             <option value="">All</option>
             <option value="low">Low (easy / recovery)</option>
             <option value="medium">Medium (normal training)</option>
@@ -39,6 +86,8 @@ const TaskFilter = (props: TaskFilterProps) => {
             name="search"
             type="text"
             placeholder="Search by workout title"
+            value={props.filters.search ?? ""}
+            onChange={handleChange}
           />
         </div>
       </form>
@@ -47,6 +96,8 @@ const TaskFilter = (props: TaskFilterProps) => {
 };
 
 export default TaskFilter;
+
+
 
 
 
