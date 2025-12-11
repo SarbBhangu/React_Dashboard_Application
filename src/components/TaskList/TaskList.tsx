@@ -4,6 +4,7 @@ import TaskItem from "./TaskItem";
 export interface TaskListProps {
   tasks: Task[];
   onCompleteTask: (taskId: string) => void;
+  onDeleteTask: (taskId: string) => void; // 👈 add this line
 }
 
 const TaskList = (props: TaskListProps) => {
@@ -17,13 +18,14 @@ const TaskList = (props: TaskListProps) => {
             key={task.id}
             task={task}
             onComplete={() => props.onCompleteTask(task.id)}
+            onDelete={() => props.onDeleteTask(task.id)}
           />
         ))}
       </ul>
-
     </section>
   );
 };
 
 export default TaskList;
+
 

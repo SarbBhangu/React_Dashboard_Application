@@ -17,18 +17,20 @@ const Dashboard = () => {
       date: formData.date,
     };
 
-    setTasks([...tasks, newTask]);
-
-    console.log("New workout added:", newTask);
+    setTasks((prevTasks) => [...prevTasks, newTask]);
   };
 
  const handleCompleteTask = (taskId: string) => {
     setTasks((prevTasks) =>
-      prevTasks.map((task) =>
-      task.id === taskId ? { ...task, status: "completed" } : task
+      prevTasks.map((task) => task.id === taskId ? { ...task, status: "completed" } : task
       )
     );
   };
+
+  const handleDeleteTask = (taskId: string) => {
+    setTasks((prevTasks) => prevTasks.filter((task) => task.id !== taskId));
+  };
+
 
   return (
    <main>
@@ -39,7 +41,7 @@ const Dashboard = () => {
 
     <TaskForm onSubmit={handleAddTask} />
     <TaskFilter />
-    <TaskList tasks={tasks} onCompleteTask={handleCompleteTask} />
+    <TaskList tasks={tasks} onCompleteTask={handleCompleteTask} onDeleteTask={handleDeleteTask}/>
   </main>
   );
 };

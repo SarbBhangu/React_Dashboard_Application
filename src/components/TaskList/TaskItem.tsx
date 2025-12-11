@@ -3,6 +3,7 @@ import type { Task } from "../../types";
 export interface TaskItemProps {
   task: Task;
   onComplete?: () => void;
+  onDelete?: () => void;
 }
 
 const TaskItem = (props: TaskItemProps) => {
@@ -24,6 +25,12 @@ const TaskItem = (props: TaskItemProps) => {
       )}
 
       {isCompleted && <p>✅ Completed</p>}
+
+      {props.onDelete && (
+        <button type="button" onClick={props.onDelete}>
+          Delete
+        </button>
+      )}
     </li>
   );
 };
