@@ -22,6 +22,11 @@ const Dashboard = () => {
     }
   }, []);
 
+  useEffect(() => {
+    localStorage.setItem("workoutTasks", JSON.stringify(tasks));
+  }, [tasks]);
+
+
   const handleAddTask = (formData: TaskFormData) => {
     const newTask: Task = {
       id: crypto.randomUUID(), 
