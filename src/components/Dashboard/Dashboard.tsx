@@ -23,11 +23,16 @@ const Dashboard = () => {
   };
 
   return (
-    <main>
-      <TaskForm onSubmit={handleAddTask} />
-      <TaskFilter />
-      <TaskList />
-    </main>
+   <main>
+    <section>
+      <h2>Workout Dashboard</h2>
+      <p>Plan and track your training sessions.</p>
+    </section>
+
+    <TaskForm onSubmit={handleAddTask} />
+    <TaskFilter />
+    <TaskList tasks={tasks} />
+  </main>
   );
 };
 

@@ -1,18 +1,19 @@
 
-import Dashboard from './components/Dashboard/Dashboard';
+import Dashboard from "./components/Dashboard/Dashboard";
 
-function App() {
+const App = () => {
   return (
-    <div className="app-container">
+    <div>
       <header>
-        <h1>Workout Management Dashboard</h1>
-        <p>Plan, track, and review your training sessions.</p>
+        <h1>Task Management Dashboard</h1>
+        <p>React + TypeScript Workout Planner</p>
       </header>
 
       <Dashboard />
     </div>
   );
-}
+};
 
 export default App;
+
 

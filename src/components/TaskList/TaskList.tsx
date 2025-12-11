@@ -1,13 +1,23 @@
-const TaskList = () => {
+import type { Task } from "../../types";
+import TaskItem from "./TaskItem";
+
+export interface TaskListProps {
+  tasks: Task[];
+}
+
+const TaskList = (props: TaskListProps) => {
   return (
     <section>
       <h2>Workout Sessions</h2>
-      <p>Review all your planned, in-progress, and completed workouts.</p>
+
       <ul>
-        {/* Workout items will go here */}
+        {props.tasks.map((task) => (
+          <TaskItem key={task.id} task={task} />
+        ))}
       </ul>
     </section>
   );
 };
 
 export default TaskList;
+
