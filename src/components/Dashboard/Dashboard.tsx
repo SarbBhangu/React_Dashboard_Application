@@ -3,6 +3,8 @@ import TaskForm from "../TaskForm/TaskForm";
 import TaskFilter from "../TaskFilter/TaskFilter";
 import TaskList from "../TaskList/TaskList";
 import type { Task, TaskFormData, FilterOptions } from "../../types";
+import { filterTasks } from "../../utils/taskUtils";
+
 
 
 const Dashboard = () => {
@@ -37,26 +39,7 @@ const Dashboard = () => {
     setFilters(newFilters);
   };
 
-  const filteredTasks = tasks.filter((task) => {
-    if (filters.status && task.status !== filters.status) {
-      return false;
-    }
-
-    if (filters.intensity && task.intensity !== filters.intensity) {
-      return false;
-    }
-
-    if (filters.search) {
-      const searchLower = filters.search.toLowerCase();
-      const titleLower = task.title.toLowerCase();
-
-      if (!titleLower.includes(searchLower)) {
-        return false;
-      }
-    }
-
-    return true;
-  });
+ const filteredTasks = filterTasks(tasks, filters);
 
   return (
    <main>

@@ -9,7 +9,7 @@ const TaskFilter = (props: TaskFilterProps) => {
   const handleChange = (
     e: React.ChangeEvent<HTMLSelectElement | HTMLInputElement>
   ) => {
-    const name = e.target.name;   // "status", "intensity", or "search"
+    const name = e.target.name;   
     const value = e.target.value;
 
     const newFilters: FilterOptions = {
