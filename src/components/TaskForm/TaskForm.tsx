@@ -15,7 +15,7 @@ const TaskForm = (props: TaskFormProps) => {
     date: "",
   });
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const name = e.target.name;
     const value = e.target.value;
 
@@ -41,8 +41,20 @@ const TaskForm = (props: TaskFormProps) => {
         placeholder="e.g. Upper Body Strength"
       />
     </div>
+
+    <div>
+      <label htmlFor="description">Description</label>
+      <textarea
+        id="description"
+        name="description"
+        value={formData.description}
+        onChange={handleChange}
+        placeholder="Describe the workout... e.g. 4 sets of 12 bench press"
+      />
+    </div>
+
   </section>
-  
+
   );
 };
 
