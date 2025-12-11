@@ -1,4 +1,10 @@
-const TaskForm = () => {
+import type { TaskFormData } from "../../types";
+
+export interface TaskFormProps {
+  onSubmit: (data: TaskFormData) => void;
+}
+
+const TaskForm = (props: TaskFormProps) => {
   return (
     <section>
       <h2>Add / Edit Workout</h2>
