@@ -86,7 +86,7 @@ const TaskForm = (props: TaskFormProps) => {
         <option value="in_progress">In Progress</option>
         <option value="completed">Completed</option>
       </select>
-      </div>
+    </div>
 
     <div>
       <label htmlFor="intensity">Intensity</label>
