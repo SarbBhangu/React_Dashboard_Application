@@ -2,18 +2,28 @@ import type { Task } from "../../types";
 
 export interface TaskItemProps {
   task: Task;
+  onComplete?: () => void;
 }
 
 const TaskItem = (props: TaskItemProps) => {
   const t = props.task;
+  const isCompleted = t.status === "completed";
 
   return (
-    <li>
+      <li>
       <h3>{t.title}</h3>
       <p>{t.description}</p>
       <p>Status: {t.status}</p>
       <p>Intensity: {t.intensity}</p>
       <p>Date: {t.date}</p>
+
+      {!isCompleted && props.onComplete && (
+        <button type="button" onClick={props.onComplete}>
+          Mark as Completed
+        </button>
+      )}
+
+      {isCompleted && <p>✅ Completed</p>}
     </li>
   );
 };

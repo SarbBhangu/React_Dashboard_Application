@@ -22,6 +22,14 @@ const Dashboard = () => {
     console.log("New workout added:", newTask);
   };
 
+ const handleCompleteTask = (taskId: string) => {
+    setTasks((prevTasks) =>
+      prevTasks.map((task) =>
+      task.id === taskId ? { ...task, status: "completed" } : task
+      )
+    );
+  };
+
   return (
    <main>
     <section>
@@ -31,7 +39,7 @@ const Dashboard = () => {
 
     <TaskForm onSubmit={handleAddTask} />
     <TaskFilter />
-    <TaskList tasks={tasks} />
+    <TaskList tasks={tasks} onCompleteTask={handleCompleteTask} />
   </main>
   );
 };
