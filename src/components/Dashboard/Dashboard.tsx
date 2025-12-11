@@ -2,10 +2,12 @@ import { useState } from "react";
 import TaskForm from "../TaskForm/TaskForm";
 import TaskFilter from "../TaskFilter/TaskFilter";
 import TaskList from "../TaskList/TaskList";
-import type { Task, TaskFormData } from "../../types";
+import type { Task, TaskFormData, FilterOptions } from "../../types";
+
 
 const Dashboard = () => {
   const [tasks, setTasks] = useState<Task[]>([]);
+  const [filters, setFilters] = useState<FilterOptions>({})
 
   const handleAddTask = (formData: TaskFormData) => {
     const newTask: Task = {
@@ -31,6 +33,9 @@ const Dashboard = () => {
     setTasks((prevTasks) => prevTasks.filter((task) => task.id !== taskId));
   };
 
+  const handleFilterChange = (newFilters: FilterOptions) => {
+    setFilters(newFilters);
+  };
 
   return (
    <main>
@@ -39,8 +44,12 @@ const Dashboard = () => {
         <p>Plan and track your training sessions.</p>
       </section>
 
-      <TaskForm onSubmit={handleAddTask} />
-      <TaskFilter />
+       <TaskForm onSubmit={handleAddTask} />
+
+      <TaskFilter
+        filters={filters}
+        onFilterChange={handleFilterChange}
+      />
 
       <TaskList
         tasks={tasks}

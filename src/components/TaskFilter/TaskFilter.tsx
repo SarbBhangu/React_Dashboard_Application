@@ -1,4 +1,11 @@
-const TaskFilter = () => {
+import type { FilterOptions } from "../../types";
+
+export interface TaskFilterProps {
+  filters: FilterOptions;
+  onFilterChange: (filters: FilterOptions) => void;
+}
+
+const TaskFilter = (props: TaskFilterProps) => {
   return (
     <section>
       <h2>Filter & Search Workouts</h2>
@@ -40,5 +47,6 @@ const TaskFilter = () => {
 };
 
 export default TaskFilter;
+
 
 
